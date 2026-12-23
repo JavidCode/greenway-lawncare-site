@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenway Lawn &amp; Landscape | Lawn Care in Louisville, KY</title>
+    <meta name="description" content="Greenway Lawn & Landscape offers mowing, weed control, insect & disease control, mosquito fogging, landscaping, leaf removal and winter services in Louisville, KY. Call 502-254-7336 for a free quote.">
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    <meta property="og:title" content="Greenway Lawn & Landscape | Louisville, KY">
+    <meta property="og:description" content="Get the lawn you have dreamed of with our complete lawn care programs.">
+    <meta property="og:image" content="assets/img/hero-mowing.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: { DEFAULT: '#0A5C36', light: '#007A3D', bright: '#009B4D', dark: '#063B22' },
+                        sage: '#F2F7F4',
+                        amber: { accent: '#D97706', hover: '#B45309' }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(10, 92, 54, 0.10)',
+                        'card': '0 4px 20px -2px rgba(10, 92, 54, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .hero-pattern {
+            background-image: linear-gradient(100deg, rgba(6, 59, 34, 0.94) 0%, rgba(10, 92, 54, 0.82) 45%, rgba(0, 155, 77, 0.35) 100%),
+                              url('assets/img/hero-mowing.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease-out, padding 0.35s ease-out; }
+        .faq-item.active .faq-content { max-height: 320px; padding-bottom: 1.25rem; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); }
+        .filter-btn.active { background-color: #0A5C36; color: #FFFFFF; box-shadow: 0 4px 12px rgba(10, 92, 54, 0.25); }
+        @keyframes modalFadeIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        .modal-animate { animation: modalFadeIn 0.25s ease-out forwards; }
+
+        /* Before / after comparison slider */
+        .compare { position: relative; overflow: hidden; aspect-ratio: 4 / 3; user-select: none; touch-action: pan-y; }
+        .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+        .compare .after { clip-path: inset(0 0 0 var(--pos, 50%)); }
+        .compare .handle { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 3px; background: #fff; transform: translateX(-50%); box-shadow: 0 0 8px rgba(0,0,0,.35); pointer-events: none; }
+        .compare .handle::after { content: '\f337'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 9999px; background: #fff; color: #0A5C36; display: flex; align-items: center; justify-content: center; font-size: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+        .compare input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+        .compare .tag { position: absolute; top: 12px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 9999px; color: #fff; pointer-events: none; }
+    </style>
+</head>
+<body class="bg-white text-gray-800 antialiased selection:bg-forest-bright selection:text-white">
+
+    <!-- Top bar -->
+    <div class="bg-forest-dark text-white text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <span class="inline-flex items-center gap-2 font-medium">
+                <i class="fa-solid fa-location-dot text-amber-300"></i>
+                Proudly serving Louisville, KY &mdash; lawn &amp; landscape services for any season
+            </span>
+            <a href="https://greenway.manageandpaymyaccount.com/" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 font-semibold hover:text-amber-300 transition-colors">
+                <i class="fa-solid fa-user"></i> Client Login / Pay Bill
+            </a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header id="navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-shadow duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#" class="flex items-center">
+                    <img src="assets/img/logo.png" alt="Greenway Lawn &amp; Landscape" class="h-12 sm:h-14 w-auto object-contain">
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#services" class="text-sm font-semibold text-gray-600 hover:text-forest transition-colors">Services</a>
+                    <a href="#gallery" class="text-sm font-semibold text-gray-600 hover:text-forest transition-colors">Our Work</a>
+                    <a href="#testimonials" class="text-sm font-semibold text-gray-600 hover:text-forest transition-colors">Reviews</a>
+                    <a href="#faq" class="text-sm font-semibold text-gray-600 hover:text-forest transition-colors">FAQ</a>
+                    <a href="#careers" class="text-sm font-semibold text-gray-600 hover:text-forest transition-colors">Careers</a>
+                </nav>
+
+                <div class="hidden lg:flex items-center gap-5">
+                    <a href="tel:5022547336" class="flex items-center gap-2 text-sm font-bold text-forest hover:text-forest-bright transition-colors">
+                        <span class="w-8 h-8 rounded-full bg-sage flex items-center justify-center text-forest-light"><i class="fa-solid fa-phone text-xs"></i></span>
+                        502-254-7336
+                    </a>
+                    <button onclick="openQuoteModal()" class="bg-amber-accent hover:bg-amber-hover text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                        Get a Free Quote
+                    </button>
+                </div>
+
+                <div class="flex lg:hidden items-center gap-3">
+                    <a href="tel:5022547336" aria-label="Call Greenway Lawn" class="w-10 h-10 rounded-xl bg-sage flex items-center justify-center text-forest"><i class="fa-solid fa-phone"></i></a>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="w-10 h-10 rounded-xl border border-gray-200 flex items-center justify-center text-forest hover:bg-sage transition-colors">
+                        <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 shadow-xl">
+            <div class="px-4 py-5 space-y-2">
+                <a href="#services" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold text-gray-700 hover:bg-sage hover:text-forest">Services</a>
+                <a href="#gallery" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold text-gray-700 hover:bg-sage hover:text-forest">Our Work</a>
+                <a href="#testimonials" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold text-gray-700 hover:bg-sage hover:text-forest">Reviews</a>
+                <a href="#faq" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold text-gray-700 hover:bg-sage hover:text-forest">FAQ</a>
+                <a href="#careers" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold text-gray-700 hover:bg-sage hover:text-forest">Careers</a>
+                <a href="https://greenway.manageandpaymyaccount.com/" target="_blank" rel="noopener" class="block px-4 py-2.5 rounded-xl font-semibold text-gray-700 hover:bg-sage hover:text-forest">Client Login / Pay Bill</a>
+                <div class="pt-3 border-t border-gray-100">
+                    <button onclick="openQuoteModal(); toggleMobileMenu();" class="w-full bg-amber-accent hover:bg-amber-hover text-white font-bold py-3 rounded-xl shadow-md">Get a Free Quote</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-pattern relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-6">
+                    <i class="fa-solid fa-leaf text-amber-300"></i>
+                    <span>Louisville Lawn Care &amp; Landscaping</span>
+                </div>
+
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.1] tracking-tight mb-6">
+                    Get the Lawn You&rsquo;ve <span class="text-amber-300">Always Dreamed Of.</span>
+                </h1>
+
+                <p class="text-lg sm:text-xl text-gray-100 leading-relaxed mb-8 max-w-2xl">
+                    Our Complete Lawn Care Programs cover mowing, weed control, landscaping, leaf removal and winter services &mdash; designed around your yard, with options to fit every budget.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                    <a href="#estimate" class="inline-flex items-center justify-center gap-2 bg-amber-accent hover:bg-amber-hover text-white font-bold text-base px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+                        Get a Free Quote <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="tel:5022547336" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-bold text-base px-8 py-4 rounded-xl transition-all">
+                        <i class="fa-solid fa-phone"></i> Call 502-254-7336
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/15">
+                    <div class="flex items-center gap-2.5 text-white/95">
+                        <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center text-amber-300 shrink-0"><i class="fa-solid fa-calendar-days"></i></div>
+                        <span class="text-xs sm:text-sm font-semibold leading-tight">Services for<br>Every Season</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-white/95">
+                        <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center text-emerald-300 shrink-0"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                        <span class="text-xs sm:text-sm font-semibold leading-tight">Options for<br>Every Budget</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-white/95">
+                        <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center text-amber-300 shrink-0"><i class="fa-solid fa-credit-card"></i></div>
+                        <span class="text-xs sm:text-sm font-semibold leading-tight">Easy Online<br>Billing</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-white/95">
+                        <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center text-emerald-300 shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+                        <span class="text-xs sm:text-sm font-semibold leading-tight">Local to<br>Louisville</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-20 lg:py-24 bg-sage">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-forest-bright font-bold text-sm uppercase tracking-wider">What We Do</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest mt-2 mb-4">Lawn &amp; Landscape Services for Any Season</h2>
+                <p class="text-gray-600 text-base sm:text-lg">From spring weed control to winter snow removal, we keep your property looking its best all year long.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12" aria-label="Service Categories">
+                <button class="filter-btn active px-5 py-2.5 rounded-full text-sm font-bold text-forest bg-white border border-gray-200 hover:border-forest transition-all" data-filter="all">All Services</button>
+                <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold text-forest bg-white border border-gray-200 hover:border-forest transition-all" data-filter="treatment">Lawn Treatments</button>
+                <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold text-forest bg-white border border-gray-200 hover:border-forest transition-all" data-filter="mowing">Mowing &amp; Seasonal</button>
+                <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold text-forest bg-white border border-gray-200 hover:border-forest transition-all" data-filter="landscaping">Landscaping</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Weed control -->
+                <article class="service-card bg-white rounded-2xl overflow-hidden shadow-card border border-gray-100 hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col" data-category="treatment">
+                    <img src="assets/img/weeds-dandelions.jpg" alt="Dandelions in a lawn" class="h-48 w-full object-cover" loading="lazy">
+                    <div class="p-7 flex flex-col flex-grow">
+                        <h3 class="font-display font-bold text-xl text-forest mb-2">Weed Control &amp; Fertilization</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6 flex-grow">Our Complete Lawn Care Program is designed around each individual client&rsquo;s needs, with options to fit every budget.</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <span class="text-xs font-bold uppercase tracking-wider text-forest-bright bg-sage px-3 py-1 rounded-full">Lawn Treatment</span>
+                            <a href="#estimate" data-service="Weed Control & Fertilization" class="quote-link text-sm font-bold text-forest hover:text-amber-accent transition-colors inline-flex items-center gap-1">Get a Quote <i class="fa-solid fa-chevron-right text-xs"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Insect & disease -->
+                <article class="service-card bg-white rounded-2xl overflow-hidden shadow-card border border-gray-100 hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col" data-category="treatment">
+                    <img src="assets/img/japanese-beetles.jpg" alt="Japanese beetles on a leaf" class="h-48 w-full object-cover" loading="lazy">
+                    <div class="p-7 flex flex-col flex-grow">
+                        <h3 class="font-display font-bold text-xl text-forest mb-2">Insect &amp; Disease Control</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6 flex-grow">Our Insect &amp; Disease Control Program protects your valuable landscaping from pests like Japanese beetles, grubs and ticks.</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <span class="text-xs font-bold uppercase tracking-wider text-forest-bright bg-sage px-3 py-1 rounded-full">Lawn Treatment</span>
+                            <a href="#estimate" data-service="Insect & Disease Control" class="quote-link text-sm font-bold text-forest hover:text-amber-accent transition-colors inline-flex items-center gap-1">Get a Quote <i class="fa-solid fa-chevron-right text-xs"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Mosquito -->
+                <article class="service-card bg-white rounded-2xl overflow-hidden shadow-card border border-gray-100 hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col" data-category="treatment">
+                    <img src="assets/img/mosquito-fogging.jpg" alt="Technician fogging shrubs for mosquitoes" class="h-48 w-full object-cover" loading="lazy">
+                    <div class="p-7 flex flex-col flex-grow">
+                        <h3 class="font-display font-bold text-xl text-forest mb-2">Mosquito Fogging</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6 flex-grow">Monthly mosquito control lets you enjoy your lawn without the threat of vector-borne diseases.</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <span class="text-xs font-bold uppercase tracking-wider text-forest-bright bg-sage px-3 py-1 rounded-full">Lawn Treatment</span>
+                            <a href="#estimate" data-service="Mosquito Fogging" class="quote-link text-sm font-bold text-forest hover:text-amber-accent transition-colors inline-flex items-center gap-1">Get a Quote <i class="fa-solid fa-chevron-right text-xs"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Mowing -->
+                <article class="service-card bg-white rounded-2xl overflow-hidden shadow-card border border-gray-100 hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col" data-category="mowing">
+                    <img src="assets/img/mowing-stripes.jpg" alt="Freshly striped lawn being mowed" class="h-48 w-full object-cover" loading="lazy">
+                    <div class="p-7 flex flex-col flex-grow">
+                        <h3 class="font-display font-bold text-xl text-forest mb-2">Mowing</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6 flex-grow">With well-maintained equipment and skilled employees, our Mowing Program gives you the chance to do the things you really need to do on your weekend.</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-accent bg-amber-50 px-3 py-1 rounded-full">Mowing</span>
+                            <a href="#estimate" data-service="Mowing" class="quote-link text-sm font-bold text-forest hover:text-amber-accent transition-colors inline-flex items-center gap-1">Get a Quote <i class="fa-solid fa-chevron-right text-xs"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Landscaping -->
+                <article class="service-card bg-white rounded-2xl overflow-hidden shadow-card border border-gray-100 hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col" data-category="landscaping">
+                    <img src="assets/img/build-after-1.jpg" alt="New sod and landscape beds at a new-construction home" class="h-48 w-full object-cover" loading="lazy">
+                    <div class="p-7 flex flex-col flex-grow">
+                        <h3 class="font-display font-bold text-xl text-forest mb-2">Landscaping</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6 flex-grow">New sod, shrubs and plantings, mulch or low-maintenance river rock &mdash; choose the plants and materials that fit your home and your budget.</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <span class="text-xs font-bold uppercase tracking-wider text-forest bg-emerald-50 px-3 py-1 rounded-full">Landscaping</span>
+                            <a href="#estimate" data-service="Landscaping" class="quote-link text-sm font-bold text-forest hover:text-amber-accent transition-colors inline-flex items-center gap-1">Get a Quote <i class="fa-solid fa-chevron-right text-xs"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Leaf & winter -->
+                <article class="service-card bg-white rounded-2xl overflow-hidden shadow-card border border-gray-100 hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col" data-category="mowing">
+                    <img src="assets/img/snow-removal.jpg" alt="Greenway snow plow clearing a parking lot" class="h-48 w-full object-cover" loading="lazy">
+                    <div class="p-7 flex flex-col flex-grow">
+                        <h3 class="font-display font-bold text-xl text-forest mb-2">Leaf Removal &amp; Winter Services</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6 flex-grow">Fall leaf cleanups and winter services, including snow removal, so your property stays clean and accessible when the seasons change.</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-accent bg-amber-50 px-3 py-1 rounded-full">Seasonal</span>
+                            <a href="#estimate" data-service="Leaf Removal & Winter Services" class="quote-link text-sm font-bold text-forest hover:text-amber-accent transition-colors inline-flex items-center gap-1">Get a Quote <i class="fa-solid fa-chevron-right text-xs"></i></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-forest-bright font-bold text-sm uppercase tracking-wider">Simple &amp; Stress-Free</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest mt-2 mb-4">How Greenway Works</h2>
+                <p class="text-gray-600 text-base sm:text-lg">Getting the best-looking lawn on the block takes three easy steps.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 relative">
+                <div class="hidden md:block absolute top-12 left-[16%] right-[16%] h-0.5 bg-gray-200 z-0"></div>
+                <div class="relative z-10 text-center">
+                    <div class="w-24 h-24 mx-auto rounded-3xl bg-forest text-white flex items-center justify-center text-3xl shadow-lg mb-6 relative">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-amber-accent text-white text-sm font-bold flex items-center justify-center border-2 border-white">1</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-2">Request a Free Quote</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed max-w-xs mx-auto">Call us or send a quick request online. Tell us about your property and what you&rsquo;d like done.</p>
+                </div>
+                <div class="relative z-10 text-center">
+                    <div class="w-24 h-24 mx-auto rounded-3xl bg-forest-light text-white flex items-center justify-center text-3xl shadow-lg mb-6 relative">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-amber-accent text-white text-sm font-bold flex items-center justify-center border-2 border-white">2</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-2">Get a Program That Fits</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed max-w-xs mx-auto">We build a lawn care plan around your yard&rsquo;s needs, with options to fit every budget.</p>
+                </div>
+                <div class="relative z-10 text-center">
+                    <div class="w-24 h-24 mx-auto rounded-3xl bg-forest-bright text-white flex items-center justify-center text-3xl shadow-lg mb-6 relative">
+                        <i class="fa-solid fa-sun"></i>
+                        <span class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-amber-accent text-white text-sm font-bold flex items-center justify-center border-2 border-white">3</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-2">Enjoy Your Weekends</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed max-w-xs mx-auto">We take care of the yard work so you can spend your weekend on the things that matter, and pay your bill online whenever it suits you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery: before & after -->
+    <section id="gallery" class="py-20 lg:py-24 bg-sage">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-forest-bright font-bold text-sm uppercase tracking-wider">Before &amp; After</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest mt-2 mb-4">See the Greenway Difference</h2>
+                <p class="text-gray-600 text-base sm:text-lg">Real Louisville properties we&rsquo;ve cared for. Drag the slider to compare.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <figure class="bg-white rounded-2xl overflow-hidden shadow-card border border-gray-100">
+                    <div class="compare">
+                        <img src="assets/img/weed-before.jpg" alt="Lawn before weed control program" loading="lazy">
+                        <img class="after" src="assets/img/weed-after.jpg" alt="Same lawn after one season of weed control" loading="lazy">
+                        <span class="tag bg-black/55 left-3">Before</span><span class="tag bg-forest-bright right-3">After</span>
+                        <div class="handle"></div>
+                        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+                    </div>
+                    <figcaption class="p-6">
+                        <h3 class="font-display font-bold text-lg text-forest mb-1">Weed Control</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">With proper cultural practices and the Complete Weed Control Plan, any lawn can become the envy of the neighborhood. This was one season in the making.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="bg-white rounded-2xl overflow-hidden shadow-card border border-gray-100">
+                    <div class="compare">
+                        <img src="assets/img/rock-before.jpg" alt="Landscape beds with old mulch" loading="lazy">
+                        <img class="after" src="assets/img/rock-after-1.jpg" alt="Landscape beds redone with river rock and new shrubs" loading="lazy">
+                        <span class="tag bg-black/55 left-3">Before</span><span class="tag bg-forest-bright right-3">After</span>
+                        <div class="handle"></div>
+                        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+                    </div>
+                    <figcaption class="p-6">
+                        <h3 class="font-display font-bold text-lg text-forest mb-1">Out With the Old</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">This client cut his annual maintenance by replacing the mulch with river rock and adding some new shrubs.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="bg-white rounded-2xl overflow-hidden shadow-card border border-gray-100">
+                    <div class="compare">
+                        <img src="assets/img/build-before.jpg" alt="New construction home with bare dirt yard" loading="lazy">
+                        <img class="after" src="assets/img/build-after-2.jpg" alt="Same home with new sod and landscaping" loading="lazy">
+                        <span class="tag bg-black/55 left-3">Before</span><span class="tag bg-forest-bright right-3">After</span>
+                        <div class="handle"></div>
+                        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+                    </div>
+                    <figcaption class="p-6">
+                        <h3 class="font-display font-bold text-lg text-forest mb-1">From Start to Finish</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">A clean slate at a brand-new build. This client chose every plant and material to fit the budget for their new home.</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote request -->
+    <section id="estimate" class="py-20 lg:py-24 bg-forest text-white relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-forest-light/40 blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-forest-bright/20 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-300 font-bold text-sm uppercase tracking-wider">Free Quote</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-2 mb-4">Tell Us About Your Lawn</h2>
+                <p class="text-gray-200 text-base sm:text-lg">Pick your lawn size and the services you&rsquo;re interested in, and we&rsquo;ll get back to you with a custom quote.</p>
+            </div>
+
+            <form id="estimate-form" class="bg-white text-gray-800 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <div class="lg:col-span-7 p-6 sm:p-10 bg-sage/60 border-b lg:border-b-0 lg:border-r border-gray-200">
+                    <div class="mb-8">
+                        <span class="font-display font-bold text-lg text-forest block mb-3">1. Approximate Lawn Size</span>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <button type="button" class="size-btn py-3 px-2 rounded-xl border-2 font-bold text-sm transition-all" data-size="Small (under 5,000 sq ft)">Small<br><span class="text-xs font-normal">&lt; 5k sq ft</span></button>
+                            <button type="button" class="size-btn py-3 px-2 rounded-xl border-2 font-bold text-sm transition-all" data-size="Medium (5,000-10,000 sq ft)">Medium<br><span class="text-xs font-normal">5k&ndash;10k sq ft</span></button>
+                            <button type="button" class="size-btn py-3 px-2 rounded-xl border-2 font-bold text-sm transition-all" data-size="Large (10,000-15,000 sq ft)">Large<br><span class="text-xs font-normal">10k&ndash;15k sq ft</span></button>
+                            <button type="button" class="size-btn py-3 px-2 rounded-xl border-2 font-bold text-sm transition-all" data-size="Not sure">Not Sure<br><span class="text-xs font-normal">We&rsquo;ll measure</span></button>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <span class="font-display font-bold text-lg text-forest block mb-3">2. Services You&rsquo;re Interested In</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="service-checks">
+                            <!-- filled by script -->
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="est-notes" class="font-display font-bold text-lg text-forest block mb-3">3. Anything Else?</label>
+                        <textarea id="est-notes" rows="3" placeholder="Tell us what we can help you with today" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none transition-all text-sm"></textarea>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 p-6 sm:p-10 bg-white flex flex-col justify-center">
+                    <div id="estimate-form-container">
+                        <h3 class="font-display font-bold text-2xl text-forest mb-1">Your Contact Info</h3>
+                        <p class="text-sm text-gray-500 mb-6">Prefer to talk? Call <a href="tel:5022547336" class="font-bold text-forest hover:underline">502-254-7336</a>.</p>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="est-name" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Name *</label>
+                                <input id="est-name" type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none transition-all text-sm">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="est-email" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Email *</label>
+                                    <input id="est-email" type="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none transition-all text-sm">
+                                </div>
+                                <div>
+                                    <label for="est-phone" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Phone</label>
+                                    <input id="est-phone" type="tel" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none transition-all text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="est-address" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Property Address</label>
+                                <input id="est-address" type="text" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none transition-all text-sm">
+                            </div>
+                            <button type="submit" class="w-full bg-amber-accent hover:bg-amber-hover text-white font-bold py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all text-base mt-2">
+                                Request My Free Quote
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="estimate-success" class="hidden text-center py-8">
+                        <div class="w-16 h-16 bg-emerald-100 text-forest-bright rounded-full flex items-center justify-center text-3xl mx-auto mb-4"><i class="fa-solid fa-envelope-open-text"></i></div>
+                        <h3 class="font-display font-bold text-2xl text-forest mb-2">Almost Done!</h3>
+                        <p class="text-sm text-gray-600 mb-6">Your email app should have opened with your request filled in. Just press <strong>Send</strong>. If it didn&rsquo;t open, call <a href="tel:5022547336" class="font-bold text-forest hover:underline">502-254-7336</a> or email <a href="mailto:scott@gogreenwaylawn.com" class="font-bold text-forest hover:underline">scott@gogreenwaylawn.com</a>.</p>
+                        <button type="button" onclick="resetEstimateForm()" class="text-sm font-bold text-forest-bright hover:underline">Start a new request</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Why us + testimonials -->
+    <section id="why-us" class="py-20 lg:py-24 bg-sage">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
+                <div class="lg:col-span-6 relative">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img src="assets/img/rock-after-2.jpg" alt="River rock landscape beds installed by Greenway" class="w-full h-80 sm:h-96 object-cover" loading="lazy">
+                    </div>
+                    <div class="absolute -bottom-6 -right-4 sm:right-6 bg-white rounded-2xl p-5 shadow-xl border border-gray-100 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-accent flex items-center justify-center text-2xl"><i class="fa-solid fa-snowflake"></i></div>
+                        <div>
+                            <div class="font-display font-extrabold text-xl text-forest leading-none">Year-Round Care</div>
+                            <div class="text-xs font-semibold text-gray-500 mt-1">Mowing &middot; Leaves &middot; Snow</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <span class="text-forest-bright font-bold text-sm uppercase tracking-wider">The Greenway Difference</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest mt-2 mb-6">Why Homeowners Trust Us With Their Yards</h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed">We&rsquo;re your neighbors in Louisville. We take the extra time to make sure things are done right, and we give every customer the same prompt, personal service.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-forest-bright shrink-0"><i class="fa-solid fa-user-check"></i></div>
+                            <div><h4 class="font-bold text-forest text-base">Prompt, Personal Service</h4><p class="text-xs text-gray-600 mt-1">You talk to real people who know your property.</p></div>
+                        </div>
+                        <div class="flex gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-forest-bright shrink-0"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                            <div><h4 class="font-bold text-forest text-base">Easy Billing</h4><p class="text-xs text-gray-600 mt-1">View and pay your account online through our client portal.</p></div>
+                        </div>
+                        <div class="flex gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-forest-bright shrink-0"><i class="fa-solid fa-sliders"></i></div>
+                            <div><h4 class="font-bold text-forest text-base">Programs for Every Budget</h4><p class="text-xs text-gray-600 mt-1">Plans built around each client&rsquo;s individual needs.</p></div>
+                        </div>
+                        <div class="flex gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-forest-bright shrink-0"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                            <div><h4 class="font-bold text-forest text-base">Skilled Crews</h4><p class="text-xs text-gray-600 mt-1">Well-maintained equipment and skilled employees on every job.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="testimonials" class="pt-12 border-t border-gray-200/80">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-forest-bright font-bold text-sm uppercase tracking-wider">Reviews</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest mt-2">What Your Neighbors Are Saying</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-2xl p-7 shadow-card border border-gray-100 flex flex-col">
+                        <i class="fa-solid fa-quote-left text-2xl text-forest-bright/40 mb-4"></i>
+                        <p class="text-gray-700 leading-relaxed mb-6 flex-grow">&ldquo;We are very pleased with the prompt personal service and the easy billing!&rdquo;</p>
+                        <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+                            <div class="w-10 h-10 rounded-full bg-forest text-white font-bold flex items-center justify-center text-sm">HD</div>
+                            <div class="font-bold text-sm text-forest">Helen Davis</div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-7 shadow-card border border-gray-100 flex flex-col">
+                        <i class="fa-solid fa-quote-left text-2xl text-forest-bright/40 mb-4"></i>
+                        <p class="text-gray-700 leading-relaxed mb-6 flex-grow">&ldquo;We have tried several lawn care companies with poor results. Your company takes the extra time to make sure things are done right!&rdquo;</p>
+                        <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+                            <div class="w-10 h-10 rounded-full bg-forest-light text-white font-bold flex items-center justify-center text-sm">PB</div>
+                            <div class="font-bold text-sm text-forest">Paul &amp; Susan Brown</div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-7 shadow-card border border-gray-100 flex flex-col">
+                        <i class="fa-solid fa-quote-left text-2xl text-forest-bright/40 mb-4"></i>
+                        <p class="text-gray-700 leading-relaxed mb-6 flex-grow">&ldquo;I love my yard! Thanks again!&rdquo;</p>
+                        <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+                            <div class="w-10 h-10 rounded-full bg-forest-bright text-white font-bold flex items-center justify-center text-sm">SJ</div>
+                            <div class="font-bold text-sm text-forest">Steven Johnson</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 lg:py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-forest-bright font-bold text-sm uppercase tracking-wider">FAQ &amp; Helpful Links</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest mt-2 mb-4">Common Questions</h2>
+            </div>
+            <div class="space-y-4">
+                <div class="faq-item active border border-gray-200 rounded-2xl bg-white overflow-hidden transition-all hover:border-forest/40">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-forest text-base sm:text-lg">
+                        <span>How do I get a quote?</span><i class="fa-solid fa-chevron-down faq-icon text-forest-bright transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-6 text-gray-600 text-sm leading-relaxed">
+                        Call us at <a href="tel:5022547336" class="font-bold text-forest hover:underline">502-254-7336</a>, email <a href="mailto:scott@gogreenwaylawn.com" class="font-bold text-forest hover:underline">scott@gogreenwaylawn.com</a>, or use the <a href="#estimate" class="font-bold text-forest hover:underline">free quote form</a> above. Quotes are always free.
+                    </div>
+                </div>
+                <div class="faq-item border border-gray-200 rounded-2xl bg-white overflow-hidden transition-all hover:border-forest/40">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-forest text-base sm:text-lg">
+                        <span>How do I view or pay my bill?</span><i class="fa-solid fa-chevron-down faq-icon text-forest-bright transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-6 text-gray-600 text-sm leading-relaxed">
+                        Current customers can log in to the <a href="https://greenway.manageandpaymyaccount.com/" target="_blank" rel="noopener" class="font-bold text-forest hover:underline">Greenway client portal</a> to view their account and pay online.
+                    </div>
+                </div>
+                <div class="faq-item border border-gray-200 rounded-2xl bg-white overflow-hidden transition-all hover:border-forest/40">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-forest text-base sm:text-lg">
+                        <span>How do I take a soil sample?</span><i class="fa-solid fa-chevron-down faq-icon text-forest-bright transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-6 text-gray-600 text-sm leading-relaxed">
+                        A soil test shows exactly what your lawn needs. Watch this <a href="https://www.youtube.com/watch?v=ZHQZ4xZAnCo" target="_blank" rel="noopener" class="font-bold text-forest hover:underline">short video on taking a soil sample</a>, then take it to <a href="http://jefferson.ca.uky.edu/" target="_blank" rel="noopener" class="font-bold text-forest hover:underline">your local Jefferson County Extension Office</a> for testing.
+                    </div>
+                </div>
+                <div class="faq-item border border-gray-200 rounded-2xl bg-white overflow-hidden transition-all hover:border-forest/40">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-forest text-base sm:text-lg">
+                        <span>Mulch or river rock: which is right for my beds?</span><i class="fa-solid fa-chevron-down faq-icon text-forest-bright transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-6 text-gray-600 text-sm leading-relaxed">
+                        Mulch gives beds a classic look but needs refreshing every year. River rock costs more up front but greatly reduces annual maintenance. One of our clients made the switch, which you can see in <a href="#gallery" class="font-bold text-forest hover:underline">our gallery</a>. We&rsquo;re happy to help you choose the right materials for your landscape.
+                    </div>
+                </div>
+                <div class="faq-item border border-gray-200 rounded-2xl bg-white overflow-hidden transition-all hover:border-forest/40">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-forest text-base sm:text-lg">
+                        <span>Do you offer services in winter?</span><i class="fa-solid fa-chevron-down faq-icon text-forest-bright transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-6 text-gray-600 text-sm leading-relaxed">
+                        Yes. We provide lawn and landscape services for every season, including fall leaf removal and winter services. Give us a call to talk about what your property needs.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Careers -->
+    <section id="careers" class="py-20 lg:py-24 bg-sage">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5">
+                    <span class="text-forest-bright font-bold text-sm uppercase tracking-wider">Career Opportunities</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest mt-2 mb-4">Join the Greenway Crew</h2>
+                    <p class="text-gray-600 leading-relaxed mb-6">Like working outdoors and taking pride in a job done right? We&rsquo;re always glad to hear from hard-working people who want to grow with us.</p>
+                    <img src="assets/img/hero-mowing.jpg" alt="Greenway crew member mowing a lawn" class="rounded-2xl shadow-card w-full h-56 object-cover hidden lg:block" loading="lazy">
+                </div>
+                <div class="lg:col-span-7 bg-white rounded-3xl shadow-card border border-gray-100 p-6 sm:p-10">
+                    <form id="apply-form" class="space-y-4">
+                        <h3 class="font-display font-bold text-2xl text-forest mb-2">Apply for Employment</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <input id="app-name" type="text" required placeholder="Name *" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm">
+                            <input id="app-email" type="email" required placeholder="Email *" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm">
+                            <input id="app-phone" type="tel" placeholder="Phone" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm">
+                            <input id="app-position" type="text" placeholder="Position Desired" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm">
+                        </div>
+                        <input id="app-address" type="text" placeholder="Address" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm">
+                        <textarea id="app-why" rows="4" placeholder="Tell us why you would be a good candidate" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm"></textarea>
+                        <button type="submit" class="bg-forest hover:bg-forest-light text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition-all">Send Application</button>
+                        <p id="apply-success" class="hidden text-sm text-forest font-semibold"><i class="fa-solid fa-check mr-1"></i> Your email app should have opened with your application. Press Send and we&rsquo;ll get back with you soon!</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-forest-dark text-gray-300 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div>
+                    <a href="#" class="inline-block mb-5">
+                        <img src="assets/img/logo-white.png" alt="Greenway Lawn &amp; Landscape" class="h-16 w-auto object-contain">
+                    </a>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-5">Lawn and landscape services for any season in Louisville, KY.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="https://www.facebook.com/GreenwayLawnLouisville/" target="_blank" rel="noopener" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-amber-accent text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                        <a href="https://www.instagram.com/greenway_lawn/" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-amber-accent text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram text-sm"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#services" class="hover:text-amber-300 transition-colors">Services</a></li>
+                        <li><a href="#gallery" class="hover:text-amber-300 transition-colors">Before &amp; After Gallery</a></li>
+                        <li><a href="#estimate" class="hover:text-amber-300 transition-colors">Get a Free Quote</a></li>
+                        <li><a href="#careers" class="hover:text-amber-300 transition-colors">Career Opportunities</a></li>
+                        <li><a href="https://greenway.manageandpaymyaccount.com/" target="_blank" rel="noopener" class="hover:text-amber-300 transition-colors">Client Login / Pay Bill</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Helpful Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="https://www.youtube.com/watch?v=ZHQZ4xZAnCo" target="_blank" rel="noopener" class="hover:text-amber-300 transition-colors">How to Take a Soil Sample</a></li>
+                        <li><a href="http://jefferson.ca.uky.edu/" target="_blank" rel="noopener" class="hover:text-amber-300 transition-colors">Your Local Extension Office</a></li>
+                        <li><a href="#faq" class="hover:text-amber-300 transition-colors">Choosing Your Landscape Materials</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Contact Us</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-phone text-amber-300 mt-1"></i><a href="tel:5022547336" class="hover:text-white transition-colors">502-254-7336</a></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-envelope text-amber-300 mt-1"></i><a href="mailto:scott@gogreenwaylawn.com" class="hover:text-white transition-colors">scott@gogreenwaylawn.com</a></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot text-amber-300 mt-1"></i><span class="text-gray-400">P.O. Box 436204<br>Louisville, KY 40453</span><!-- TODO confirm ZIP: 40453 is from the old site, but Louisville ZIPs start 402xx (maybe 40253?) --></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+                <p>&copy; <span id="year">2026</span> Greenway Turf Care, LLC &middot; Greenway Lawn &amp; Landscape</p>
+                <a href="tel:5022547336" class="hover:text-white transition-colors">Call now: 502-254-7336</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quote modal -->
+    <div id="quote-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="modal-animate bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeQuoteModal()" aria-label="Close" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-sage text-forest hover:bg-gray-200 flex items-center justify-center transition-colors"><i class="fa-solid fa-xmark"></i></button>
+
+            <div id="modal-form-wrap">
+                <span class="text-forest-bright text-xs font-bold uppercase tracking-wider">Free Quote</span>
+                <h3 class="font-display font-extrabold text-2xl text-forest mt-1 mb-2">Get Your Free Quote</h3>
+                <p class="text-sm text-gray-500 mb-4">Tell us a little about your lawn and we&rsquo;ll follow up with a custom quote.</p>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-forest bg-sage px-3.5 py-2.5 rounded-xl mb-5 border border-forest/10">
+                    <a href="tel:5022547336" class="hover:text-amber-accent transition-colors flex items-center gap-1.5"><i class="fa-solid fa-phone text-forest-bright"></i> 502-254-7336</a>
+                    <a href="mailto:scott@gogreenwaylawn.com" class="hover:text-amber-accent transition-colors flex items-center gap-1.5"><i class="fa-solid fa-envelope text-forest-bright"></i> scott@gogreenwaylawn.com</a>
+                </div>
+                <form id="modal-quote-form" class="space-y-3">
+                    <input id="m-name" type="text" required placeholder="Name *" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm">
+                    <input id="m-phone" type="tel" placeholder="Phone" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm">
+                    <input id="m-email" type="email" required placeholder="Email *" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm">
+                    <textarea id="m-msg" rows="3" placeholder="Tell us what we can help you with today" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm"></textarea>
+                    <button type="submit" class="w-full bg-amber-accent hover:bg-amber-hover text-white font-bold py-3.5 rounded-xl shadow-md transition-all">Request My Free Quote</button>
+                </form>
+            </div>
+
+            <div id="modal-success-wrap" class="hidden text-center py-6">
+                <div class="w-16 h-16 bg-emerald-100 text-forest-bright rounded-full flex items-center justify-center text-3xl mx-auto mb-4"><i class="fa-solid fa-envelope-open-text"></i></div>
+                <h3 class="font-display font-bold text-2xl text-forest mb-2">Almost Done!</h3>
+                <p class="text-sm text-gray-600 mb-6">Your email app should have opened with your request. Just press <strong>Send</strong>. If it didn&rsquo;t open, call <a href="tel:5022547336" class="font-bold text-forest hover:underline">502-254-7336</a>.</p>
+                <button onclick="closeQuoteModal()" class="bg-forest text-white font-bold px-6 py-2.5 rounded-xl hover:bg-forest-light transition-colors">Back to Website</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Where form requests are sent. GitHub Pages has no server, so forms open the
+        // visitor's email app with everything filled in. Swap for Formspree etc. later.
+        const CONTACT_EMAIL = 'scott@gogreenwaylawn.com';
+        const SERVICES = ['Weed Control & Fertilization', 'Insect & Disease Control', 'Mosquito Fogging', 'Mowing', 'Landscaping', 'Leaf Removal & Winter Services'];
+
+        function sendMail(subject, lines) {
+            const body = lines.filter(Boolean).join('\n');
+            window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+        const val = id => document.getElementById(id).value.trim();
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile menu
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+        function toggleMobileMenu() {
+            const open = mobileMenu.classList.toggle('hidden') === false;
+            mobileMenuIcon.classList.toggle('fa-bars', !open);
+            mobileMenuIcon.classList.toggle('fa-xmark', open);
+        }
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+        document.querySelectorAll('.mobile-nav-link').forEach(link => link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuIcon.classList.add('fa-bars');
+            mobileMenuIcon.classList.remove('fa-xmark');
+        }));
+
+        // Service filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const serviceCards = document.querySelectorAll('.service-card');
+        filterBtns.forEach(btn => btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.dataset.filter;
+            serviceCards.forEach(card => {
+                const show = filter === 'all' || card.dataset.category === filter;
+                card.style.display = show ? 'flex' : 'none';
+                if (show) {
+                    card.style.opacity = '0'; card.style.transform = 'translateY(10px)';
+                    requestAnimationFrame(() => {
+                        card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                        card.style.opacity = '1'; card.style.transform = 'translateY(0)';
+                    });
+                }
+            });
+        }));
+
+        // Before/after sliders
+        document.querySelectorAll('.compare').forEach(c => {
+            const r = c.querySelector('input');
+            r.addEventListener('input', () => c.style.setProperty('--pos', r.value + '%'));
+        });
+
+        // Quote builder
+        const checksWrap = document.getElementById('service-checks');
+        checksWrap.innerHTML = SERVICES.map(s => `
+            <label class="service-check-label flex items-center gap-3 p-3.5 rounded-xl bg-white border-2 border-gray-200 cursor-pointer hover:border-forest/50 transition-all">
+                <input type="checkbox" class="calc-service w-4 h-4 accent-forest" value="${s}">
+                <span class="font-bold text-sm text-forest">${s.replace('&', '&amp;')}</span>
+            </label>`).join('');
+        const calcServices = document.querySelectorAll('.calc-service');
+        const syncChecks = () => calcServices.forEach(cb => {
+            const l = cb.closest('label');
+            l.classList.toggle('border-forest', cb.checked);
+            l.classList.toggle('border-gray-200', !cb.checked);
+        });
+        calcServices.forEach(cb => cb.addEventListener('change', syncChecks));
+
+        let selectedSize = '';
+        const sizeBtns = document.querySelectorAll('.size-btn');
+        function paintSizes() {
+            sizeBtns.forEach(b => {
+                const on = b.dataset.size === selectedSize;
+                b.classList.toggle('border-forest', on); b.classList.toggle('bg-forest', on); b.classList.toggle('text-white', on);
+                b.classList.toggle('border-gray-200', !on); b.classList.toggle('bg-white', !on); b.classList.toggle('text-gray-700', !on);
+            });
+        }
+        sizeBtns.forEach(b => b.addEventListener('click', () => { selectedSize = b.dataset.size; paintSizes(); }));
+        paintSizes();
+
+        // "Get a Quote" on a service card pre-ticks that service
+        document.querySelectorAll('.quote-link').forEach(a => a.addEventListener('click', () => {
+            calcServices.forEach(cb => { if (cb.value === a.dataset.service) cb.checked = true; });
+            syncChecks();
+        }));
+
+        const estimateForm = document.getElementById('estimate-form');
+        estimateForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const services = [...calcServices].filter(c => c.checked).map(c => c.value);
+            sendMail('Free Quote Request - ' + val('est-name'), [
+                'Name: ' + val('est-name'),
+                'Email: ' + val('est-email'),
+                val('est-phone') && 'Phone: ' + val('est-phone'),
+                val('est-address') && 'Property address: ' + val('est-address'),
+                selectedSize && 'Lawn size: ' + selectedSize,
+                services.length && 'Services: ' + services.join(', '),
+                val('est-notes') && '\n' + val('est-notes'),
+            ]);
+            document.getElementById('estimate-form-container').classList.add('hidden');
+            document.getElementById('estimate-success').classList.remove('hidden');
+        });
+        function resetEstimateForm() {
+            estimateForm.reset(); selectedSize = ''; paintSizes(); syncChecks();
+            document.getElementById('estimate-success').classList.add('hidden');
+            document.getElementById('estimate-form-container').classList.remove('hidden');
+        }
+
+        // Careers form
+        document.getElementById('apply-form').addEventListener('submit', e => {
+            e.preventDefault();
+            sendMail('Employment Application - ' + val('app-name'), [
+                'Name: ' + val('app-name'),
+                'Email: ' + val('app-email'),
+                val('app-phone') && 'Phone: ' + val('app-phone'),
+                val('app-address') && 'Address: ' + val('app-address'),
+                val('app-position') && 'Position desired: ' + val('app-position'),
+                val('app-why') && '\nWhy I would be a good candidate:\n' + val('app-why'),
+            ]);
+            document.getElementById('apply-success').classList.remove('hidden');
+        });
+
+        // FAQ
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => item.querySelector('.faq-toggle').addEventListener('click', () => {
+            const wasActive = item.classList.contains('active');
+            faqItems.forEach(i => i.classList.remove('active'));
+            if (!wasActive) item.classList.add('active');
+        }));
+
+        // Modal
+        const quoteModal = document.getElementById('quote-modal');
+        const modalQuoteForm = document.getElementById('modal-quote-form');
+        function openQuoteModal() {
+            quoteModal.classList.remove('hidden'); quoteModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeQuoteModal() {
+            quoteModal.classList.add('hidden'); quoteModal.classList.remove('flex');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                modalQuoteForm.reset();
+                document.getElementById('modal-form-wrap').classList.remove('hidden');
+                document.getElementById('modal-success-wrap').classList.add('hidden');
+            }, 250);
+        }
+        quoteModal.addEventListener('click', e => { if (e.target === quoteModal) closeQuoteModal(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !quoteModal.classList.contains('hidden')) closeQuoteModal(); });
+        modalQuoteForm.addEventListener('submit', e => {
+            e.preventDefault();
+            sendMail('Free Quote Request - ' + val('m-name'), [
+                'Name: ' + val('m-name'),
+                'Email: ' + val('m-email'),
+                val('m-phone') && 'Phone: ' + val('m-phone'),
+                val('m-msg') && '\n' + val('m-msg'),
+            ]);
+            document.getElementById('modal-form-wrap').classList.add('hidden');
+            document.getElementById('modal-success-wrap').classList.remove('hidden');
+        });
+
+        // Navbar shadow
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('shadow-md', window.scrollY > 20));
+    </script>
+</body>
+</html>
